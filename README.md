@@ -1,41 +1,96 @@
-# 🏥 Medical Insurance Cost Prediction
+Medical Insurance Cost Prediction
 
-## 📌 Project Overview
+1. Problem Statement
 
-This project focuses on predicting individual medical insurance costs using Machine Learning regression algorithms.
+The objective of this project is to predict individual medical insurance costs based on personal and demographic information such as age, gender, BMI, number of children, smoking status, and residential region.
 
-The main objective is to understand how factors such as age, BMI, smoking status, gender, number of children, and residential region relate to medical insurance charges.
+Machine Learning regression algorithms are used to understand the relationship between these factors and medical insurance charges and to predict insurance costs accurately.
 
-Three regression models are implemented and evaluated:
-- Linear Regression
-- Lasso Regression
-- Ridge Regression
+2. Dataset Description
 
-## 🎯 Project Objectives
+The project uses the Medical Insurance Dataset ("insurance.csv").
 
-- Explore and understand the medical insurance dataset.
-- Perform data cleaning and preprocessing.
-- Analyze relationships between features and insurance charges.
-- Train multiple regression models.
-- Evaluate and compare model performance.
+- Original Records: 1,338
+- Records After Removing Duplicates: 1,337
+- Total Features: 6
+- Target Variable: Charges
+- Missing Values: 0
 
-## 📂 Dataset Information
+Dataset Features
 
-The dataset contains **1,338 records and 7 columns** before cleaning.
+Feature| Description
+age| Age of the individual
+sex| Gender of the individual
+bmi| Body Mass Index
+children| Number of children
+smoker| Smoking status
+region| Residential region
+charges| Medical insurance cost (Target)
 
-| Column | Description |
-|---|---|
-| age | Individual's age |
-| sex | Gender |
-| bmi | Body Mass Index |
-| children | Number of children |
-| smoker | Smoking status |
-| region | Residential region |
-| charges | Medical insurance cost (Target Variable) |
 
-After removing duplicate records, the dataset contains **1,337 records**.
 
-## 🛠️ Technologies & Libraries Used
+3. Models Used
+
+Three Machine Learning regression algorithms were implemented and evaluated.
+
+1. Linear Regression
+
+A supervised learning algorithm used to predict continuous numerical values by identifying linear relationships between independent and dependent variables.
+
+2. Lasso Regression
+
+A regularized regression algorithm that uses L1 regularization to reduce less important feature coefficients and help prevent overfitting.
+
+3. Ridge Regression
+
+A regularized regression algorithm that uses L2 regularization to control large coefficients and improve model generalization.
+
+4. Model Performance
+
+The following performance metrics were obtained from the implemented models.
+
+Model| R² Score| MSE| RMSE
+Linear Regression| 0.806929| 35,478,020.68| 5,956.34
+Lasso Regression| 0.806889| 35,485,364.96| 5,956.96
+Ridge Regression| 0.806741| 35,512,474.83| 5,959.23
+
+5. Evaluation
+
+The models were evaluated using three important regression metrics:
+
+- R² Score: Measures how well the model explains the variation in the target variable. A higher score indicates a better fit.
+- Mean Squared Error (MSE): Measures the average squared difference between actual and predicted values. A lower value is better.
+- Root Mean Squared Error (RMSE): Measures prediction error in the same unit as the target variable. A lower value indicates better prediction performance.
+
+All three models achieved an R² score of approximately 80.7%.
+
+6. Best Model
+
+Linear Regression performed slightly better than Lasso and Ridge Regression.
+
+Reasons:
+
+- Highest R² Score: 0.806929
+- Lowest MSE: 35,478,020.68
+- Lowest RMSE: 5,956.34
+
+Therefore, Linear Regression was selected as the best-performing model among the three tested algorithms.
+
+7. Conclusion
+
+This project demonstrates how Machine Learning regression algorithms can be used to predict medical insurance costs based on individual characteristics.
+
+Three models were implemented and compared: Linear Regression, Lasso Regression, and Ridge Regression.
+
+Based on the evaluation results, Linear Regression achieved the best performance with an R² score of approximately 80.69%.
+
+Through this project, I gained practical experience in data preprocessing, exploratory data analysis, feature encoding, model training, and regression model evaluation.
+
+The project helped strengthen my understanding of the Machine Learning workflow and predictive analytics.
+
+---
+
+Technologies Used
 
 - Python
 - Pandas
@@ -45,126 +100,5 @@ After removing duplicate records, the dataset contains **1,337 records**.
 - Scikit-learn
 - Jupyter Notebook
 
-## 🔍 Project Workflow
+Project Repository
 
-### 1. Data Loading
-- Imported the dataset using Pandas.
-- Explored the dataset using `head()`, `tail()`, `shape`, and `info()`.
-
-### 2. Data Cleaning
-- Checked missing values.
-- Identified duplicate records.
-- Removed duplicate records.
-
-### 3. Exploratory Data Analysis (EDA)
-
-Created visualizations to understand:
-- Smoker vs Insurance Charges
-- BMI vs Insurance Charges
-- Age vs Insurance Charges
-- Distribution of Insurance Charges
-- Region-wise Average Charges
-- Children vs Insurance Charges
-
-### 4. Data Preprocessing
-- Encoded categorical variables.
-- Separated independent and dependent variables.
-- Applied StandardScaler for feature scaling.
-
-### 5. Train-Test Split
-
-Split the dataset into:
-- 80% Training Data
-- 20% Testing Data
-
-Used `random_state=42` for reproducibility.
-
-### 6. Model Building
-
-Implemented three regression algorithms:
-
-1. Linear Regression
-2. Lasso Regression
-3. Ridge Regression
-
-### 7. Model Evaluation
-
-Evaluated model performance using:
-
-- R² Score
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-
-## 📊 Model Performance
-
-Results from the current notebook:
-
-| Model | R² Score | RMSE |
-|---|---:|---:|
-| Linear Regression | 0.8068 | 5957.61 |
-| Lasso Regression | 0.8068 | 5958.16 |
-| Ridge Regression | 0.8067 | 5960.44 |
-
-**Best Performing Model:** Linear Regression
-
-The Linear Regression model achieved an R² score of approximately 0.807 on the test dataset.
-
-## 📁 Project Structure
-
-```text
-Medical-Insurance-Cost-Prediction/
-│
-├── Medical_Insurance_Cost_Prediction.ipynb
-├── insurance.csv
-└── README.md
-```
-
-## 🚀 How to Run This Project
-
-1. Clone this repository:
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-2. Navigate to the project folder:
-
-```bash
-cd Medical-Insurance-Cost-Prediction
-```
-
-3. Install the required libraries:
-
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn jupyter
-```
-
-4. Make sure `insurance.csv` is in the project folder.
-
-5. Launch Jupyter Notebook:
-
-```bash
-jupyter notebook
-```
-
-6. Open `Medical_Insurance_Cost_Prediction.ipynb` and run the cells.
-
-## 💡 Future Improvements
-
-- Apply One-Hot Encoding for the region feature.
-- Experiment with additional regression algorithms.
-- Perform hyperparameter tuning.
-- Compare models using MAE, MSE, RMSE, and R² Score.
-- Improve prediction performance through feature engineering.
-
-## 👨‍💻 Author
-
-**Koushik Tirgar**
-
-Aspiring Data Scientist | BCA Student | Machine Learning Enthusiast
-
-Interested in Data Analytics, Machine Learning, and solving real-world problems using data.
-
----
-
-⭐ If you find this project useful, feel free to explore the repository!
