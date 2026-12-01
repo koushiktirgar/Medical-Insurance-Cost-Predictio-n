@@ -100,5 +100,4 @@ Technologies Used
 - Scikit-learn
 - Jupyter Notebook
 
-Project Repository
 
